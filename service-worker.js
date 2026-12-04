@@ -1,13 +1,13 @@
 // ============================================================
-//  ScoreMaster — Service Worker v78
+//  ScoreMaster — Service Worker v79
 //  Stratégie : cache-first pour l'app shell,
 //              stale-while-revalidate pour les CDN.
 //  Résultat  : app 100 % fonctionnelle sans connexion
 //              après la première visite en ligne.
 // ============================================================
 
-const CACHE_APP = 'scoremaster-app-v78';
-const CACHE_CDN = 'scoremaster-cdn-v78';
+const CACHE_APP = 'scoremaster-app-v79';
+const CACHE_CDN = 'scoremaster-cdn-v79';
 
 // ── Ressources à précacher à l'install ──────────────────────
 const APP_SHELL = [

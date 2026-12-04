@@ -231,6 +231,13 @@
             </details>
 
             <div class="settings-section">
+                <div class="settings-row" id="share-app-row" style="cursor:pointer;" role="button" tabindex="0" onclick="Share.app()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();Share.app()}">
+                    <div class="settings-label">
+                        <div class="settings-name ti-row"><span data-icon="share" data-size="18"></span>Partager l'application</div>
+                        <div class="settings-desc">Envoie le lien à ta famille ou à tes amis</div>
+                    </div>
+                    <div class="icon-primary">→</div>
+                </div>
                 <div class="settings-row" id="install-row" style="cursor:pointer;" onclick="UI._close('settings-modal'); Install.open()">
                     <div class="settings-label">
                         <div class="settings-name">📲 Installer l'application</div>

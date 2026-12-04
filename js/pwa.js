@@ -251,3 +251,26 @@
     };
     
 
+
+// =============================================================================
+// PARTAGER L'APPLICATION — feuille de partage native, sinon lien copié
+// =============================================================================
+const Share = {
+    /** Adresse publique de l'appli (sans #, ?guide=1 ni index.html). */
+    url() {
+        if (!/^https?:$/.test(location.protocol)) return '';
+        return (location.origin + location.pathname).replace(/index\.html$/, '');
+    },
+    async app() {
+        const url = this.url();
+        if (!url) { UI.showToast("Ouvre l'appli depuis son adresse web pour la partager", 'warning'); return; }
+        const data = { title: 'ScoreMaster', text: 'ScoreMaster : l\'appli pour compter les scores de vos parties (Skyjo, Uno, Belote…). Gratuite, sans compte.', url };
+        try {
+            if (navigator.share) { await navigator.share(data); return; }
+        } catch (e) {
+            if (e && e.name === 'AbortError') return;   // l'utilisateur a fermé la feuille
+        }
+        try { await navigator.clipboard.writeText(url); UI.showToast('Lien copié — colle-le dans un message', 'success'); }
+        catch (e) { UI.showToast('Copie impossible : ' + url, 'warning'); }
+    }
+};
